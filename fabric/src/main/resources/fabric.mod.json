@@ -10,6 +10,9 @@
   "license": "MIT License",
   "environment": "*",
   "accessWidener": "nekoration.accesswidener",
+  "mixins": [
+    "nekoration.fabric.mixins.json"
+  ],
   "entrypoints": {
     "main": [
       "io.devbobcorn.nekoration.fabric.NekorationFabric"

@@ -11,7 +11,7 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /** Dyeable short awning. */
-public class ShortAwningBlock extends DyeableHorizontalBlock {
+public class ShortAwningBlock extends DyeableHorizontalBlock implements UntintedBreakParticles {
     public static final MapCodec<ShortAwningBlock> CODEC = simpleCodec(ShortAwningBlock::new);
 
     private static final VoxelShape SHAPE_NORTH = Shapes.or(

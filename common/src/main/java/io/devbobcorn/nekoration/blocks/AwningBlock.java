@@ -31,7 +31,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * visually connect into a longer descending awning; the awning being continued then stops being
  * an end piece, and becomes one again once the awning continuing it is removed.
  */
-public class AwningBlock extends DyeableHorizontalBlock {
+public class AwningBlock extends DyeableHorizontalBlock implements UntintedBreakParticles {
     public static final BooleanProperty IS_END = BlockStateProperties.BOTTOM;
     public static final MapCodec<AwningBlock> CODEC = simpleCodec(AwningBlock::new);
 

@@ -1,7 +1,12 @@
 package io.devbobcorn.nekoration.neoforge;
 
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -11,11 +16,13 @@ import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterClientTooltipComponentFactoriesEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
+import net.neoforged.neoforge.client.extensions.common.IClientBlockExtensions;
 import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import io.devbobcorn.nekoration.Nekoration;
+import io.devbobcorn.nekoration.blocks.UntintedBreakParticles;
 import io.devbobcorn.nekoration.client.NekoClientSetup;
 import io.devbobcorn.nekoration.neoforge.client.ct.NekoModelSwapper;
 import io.devbobcorn.nekoration.client.rendering.WallpaperItemRenderer;
@@ -29,6 +36,14 @@ import io.devbobcorn.nekoration.registry.ModItems;
  */
 @Mod(value = Nekoration.MODID, dist = Dist.CLIENT)
 public class NekorationNeoForgeClient {
+    /** Mirrors vanilla's grass-block exception for blocks whose particle texture is untinted. */
+    private static final IClientBlockExtensions UNTINTED_BREAK_PARTICLES = new IClientBlockExtensions() {
+        @Override
+        public boolean areBreakingParticlesTinted(BlockState state, ClientLevel level, BlockPos pos) {
+            return false;
+        }
+    };
+
     public NekorationNeoForgeClient(IEventBus modEventBus, ModContainer container) {
         // Allows NeoForge to create a config screen for this mod's configs.
         container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
@@ -77,6 +92,11 @@ public class NekorationNeoForgeClient {
                 return renderer;
             }
         }, ModItems.WALLPAPER.get());
+
+        Block[] untintedBreakParticleBlocks = BuiltInRegistries.BLOCK.stream()
+                .filter(block -> block instanceof UntintedBreakParticles)
+                .toArray(Block[]::new);
+        event.registerBlock(UNTINTED_BREAK_PARTICLES, untintedBreakParticleBlocks);
     }
 
     private static void registerTooltipComponents(RegisterClientTooltipComponentFactoriesEvent event) {
