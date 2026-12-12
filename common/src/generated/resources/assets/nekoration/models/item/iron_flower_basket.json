@@ -1,6 +1,7 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "nekoration:block/mineral/iron_flower_basket"
+    "layer0": "nekoration:block/mineral/iron_flower_basket",
+    "layer1": "nekoration:block/flower_basket_flowers"
   }
 }

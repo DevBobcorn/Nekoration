@@ -48,7 +48,7 @@ public final class NekoTextureAssetProvider implements DataProvider {
             "drawer_chest_open_front.png", "drawer_chest_open_knob.png",
             "easel_menu.png", "easel_menu_board.png");
     private static final Map<String, String> MINERAL_OVERLAYS = Map.of(
-            "flower_basket.png", "flower_basket_flowers.png");
+            "flower_basket.png", "flower_basket_plants.png");
     private static final Map<String, String> QUARTZ_DOOR_OVERLAYS = Map.of(
             "quartz_door_bottom.png", "knob.png",
             "chiseled_quartz_door_bottom.png", "knob.png",

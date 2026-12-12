@@ -89,6 +89,15 @@ public final class NekoColorHandlers {
         };
     }
 
+    private static ItemColor flowerBasketItemColor() {
+        return (ItemStack stack, int tintIndex) -> {
+            if (tintIndex == 1) {
+                return 0xFF000000 | DyeableBlockItem.getColor(stack).getColor();
+            }
+            return 0xFFFFFFFF;
+        };
+    }
+
     /** Registers every block color provider through the given registrar. */
     public static void registerBlockColors(BiConsumer<BlockColor, List<Block>> registrar) {
         BlockColor halfTimber = dyeableBlockColor(NekoColorPalette.HALF_TIMBER);
@@ -100,6 +109,9 @@ public final class NekoColorHandlers {
         registrar.accept(cement, CementBlockRegistration.blockItemsView().stream()
                 .map(holder -> (Block) ((DyeableBlockItem) holder.get()).getBlock()).toList());
         registrar.accept(windowPlantBlockColor(), List.of(OrnamentRegistration.windowPlantBlock().get()));
+        registrar.accept(dyeableBlockColor(NekoColorPalette.HALF_TIMBER),
+                OrnamentRegistration.flowerBasketBlocksView().stream()
+                        .map(holder -> holder.get()).toList());
         BlockColor awning = dyeableBlockColor(NekoColorPalette.CEMENT);
         registrar.accept(awning, OrnamentRegistration.awningBlockItemsView().stream()
                 .map(holder -> holder.get().getBlock()).toList());
@@ -116,6 +128,8 @@ public final class NekoColorHandlers {
         registrar.accept(cement, CementBlockRegistration.blockItemsView().stream()
                 .map(holder -> (Item) holder.get()).toList());
         registrar.accept(windowPlantItemColor(), List.of(OrnamentRegistration.windowPlantBlockItem().get()));
+        registrar.accept(flowerBasketItemColor(), OrnamentRegistration.flowerBasketBlockItemsView().stream()
+                .map(holder -> (Item) holder.get()).toList());
         registrar.accept(dyeableBlockItemColor(NekoColorPalette.CEMENT), OrnamentRegistration.awningBlockItemsView().stream()
                 .map(holder -> (Item) holder.get()).toList());
     }

@@ -5,6 +5,7 @@
 		"0": "nekoration:block/mineral/iron_flower_basket",
 		"1": "nekoration:block/flower_basket_top",
 		"2": "nekoration:block/mineral/iron_face",
+		"3": "nekoration:block/flower_basket_flowers",
 		"particle": "#0"
 	},
 	"elements": [
@@ -52,7 +53,7 @@
 				"south": {"uv": [3, 7, 13, 8], "texture": "#0"},
 				"west": {"uv": [3, 7, 13, 8], "texture": "#0"},
 				"up": {"uv": [3, 3, 13, 13], "texture": "#1"},
-				"down": {"uv": [0, 0, 10, 10], "texture": "#1"}
+				"down": {"uv": [3, 3, 13, 13], "texture": "#1"}
 			}
 		},
 		{
@@ -71,6 +72,16 @@
 			"faces": {
 				"north": {"uv": [0, 0, 16, 16], "texture": "#0"},
 				"south": {"uv": [0, 0, 16, 16], "texture": "#0"}
+			}
+		},
+		{
+			"from": [1, 0, 1],
+			"to": [15, 10, 15],
+			"faces": {
+				"north": {"uv": [1, 6, 15, 16], "texture": "#3", "tintindex": 0},
+				"east": {"uv": [1, 6, 15, 16], "texture": "#3", "tintindex": 0},
+				"south": {"uv": [1, 6, 15, 16], "texture": "#3", "tintindex": 0},
+				"west": {"uv": [1, 6, 15, 16], "texture": "#3", "tintindex": 0}
 			}
 		}
 	]

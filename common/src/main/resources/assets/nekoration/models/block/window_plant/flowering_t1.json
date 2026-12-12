@@ -10,19 +10,19 @@
 	"elements": [
 		{
 			"name": "bush",
-			"from": [0, 0, 13],
-			"to": [16, 10, 16],
+			"from": [0, 0, 15],
+			"to": [16, 10, 15],
+			"rotation": {"angle": 0, "axis": "y", "origin": [0, 0, 2]},
 			"faces": {
 				"north": {"uv": [0, 6, 16, 16], "texture": "#0", "tintindex": 0},
-				"south": {"uv": [16, 6, 0, 16], "texture": "#0", "tintindex": 0},
-				"up": {"uv": [0, 0, 16, 3], "texture": "#0", "tintindex": 0},
-				"down": {"uv": [0, 13, 16, 16], "texture": "#0", "cullface": "down", "tintindex": 0}
+				"south": {"uv": [16, 6, 0, 16], "texture": "#0", "tintindex": 0}
 			}
 		},
 		{
 			"name": "flowers",
-			"from": [0, 0, 12],
-			"to": [16, 10, 12],
+			"from": [0, 0, 14],
+			"to": [16, 10, 14],
+			"rotation": {"angle": 0, "axis": "y", "origin": [0, 0, 2]},
 			"faces": {
 				"north": {"uv": [0, 6, 16, 16], "texture": "#1", "tintindex": 1}
 			}

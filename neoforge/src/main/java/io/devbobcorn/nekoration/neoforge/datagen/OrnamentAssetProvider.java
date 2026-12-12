@@ -211,7 +211,9 @@ public final class OrnamentAssetProvider implements DataProvider {
 
         Map<String, Object> itemBody = new LinkedHashMap<>();
         itemBody.put("parent", "item/generated");
-        itemBody.put("textures", Map.of("layer0", modLoc(texturePrefix + "flower_basket")));
+        itemBody.put("textures", Map.of(
+                "layer0", modLoc(texturePrefix + "flower_basket"),
+                "layer1", modLoc("block/flower_basket_flowers")));
         write(output, writes, items, material + "_flower_basket", itemBody);
     }
 

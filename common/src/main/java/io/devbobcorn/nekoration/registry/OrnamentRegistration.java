@@ -38,6 +38,7 @@ public final class OrnamentRegistration {
     public static RegistrySupplier<DyeableBlockItem> WINDOW_PLANT_BLOCK_ITEM;
     public static final List<RegistrySupplier<DyeableBlockItem>> AWNING_BLOCK_ITEMS = new ArrayList<>();
     public static final List<RegistrySupplier<DyeableBlockItem>> CANDLE_HOLDER_BLOCK_ITEMS = new ArrayList<>();
+    public static final List<RegistrySupplier<DyeableBlockItem>> FLOWER_BASKET_BLOCK_ITEMS = new ArrayList<>();
     private static final List<RegistrySupplier<DyeableBlockItem>> DOOR_BLOCK_ITEMS = new ArrayList<>();
     public static final List<RegistrySupplier<BlockItem>> FURNITURE_BLOCK_ITEMS = new ArrayList<>();
     private static final List<RegistrySupplier<? extends BlockItem>> MISC_BLOCK_ITEMS = new ArrayList<>();
@@ -154,7 +155,9 @@ public final class OrnamentRegistration {
         RegistrySupplier<Block> block = registrar.block(id,
                 () -> new FlowerBasketBlock(BlockBehaviour.Properties.ofFullCopy(material).noOcclusion()));
         FLOWER_BASKET_BLOCKS.add(block);
-        MISC_BLOCK_ITEMS.add(registrar.item(id, () -> new BlockItem(block.get(), new Item.Properties())));
+        RegistrySupplier<DyeableBlockItem> item = registerDyeableBlockItem(registrar, id, block);
+        FLOWER_BASKET_BLOCK_ITEMS.add(item);
+        MISC_BLOCK_ITEMS.add(item);
     }
 
     private static void registerLampPost(NekoRegistrar registrar, String id,
@@ -211,6 +214,10 @@ public final class OrnamentRegistration {
         return Collections.unmodifiableList(FLOWER_BASKET_BLOCKS);
     }
 
+    public static List<RegistrySupplier<DyeableBlockItem>> flowerBasketBlockItemsView() {
+        return Collections.unmodifiableList(FLOWER_BASKET_BLOCK_ITEMS);
+    }
+
     public static List<RegistrySupplier<Block>> pumpkinFurnitureBlocksView() {
         return Collections.unmodifiableList(PUMPKIN_FURNITURE_BLOCKS);
     }
@@ -246,16 +253,14 @@ public final class OrnamentRegistration {
         return awningCategoryIconItem;
     }
 
-    /** Add awning and window plant stacks in every color (Window Attachment category of the Ornaments tab). */
+    /** Add awning stacks in every color and white window plant (Window Attachment category of the Ornaments tab). */
     public static void addAwningCategoryStacks(Consumer<ItemStack> out) {
         for (var holder : awningBlockItemsView()) {
             for (EnumNekoColor color : EnumNekoColor.values()) {
                 out.accept(DyeableBlockItem.createCreativeTabStack(holder.get(), color));
             }
         }
-        for (EnumNekoColor color : EnumNekoColor.values()) {
-            out.accept(DyeableBlockItem.createCreativeTabStack(WINDOW_PLANT_BLOCK_ITEM.get(), color));
-        }
+        out.accept(DyeableBlockItem.createCreativeTabStack(WINDOW_PLANT_BLOCK_ITEM.get(), EnumNekoColor.WHITE));
     }
 
     /** Icon for the Misc category of the Ornaments tab ({@value #MISC_CATEGORY_ICON_ITEM_ID}). */

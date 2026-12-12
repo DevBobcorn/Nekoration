@@ -61,8 +61,8 @@ doors_us = ["Quartz Door","Chiseled Quartz Door","Quartz Bricks Door","Tall Quar
 doors_cn = ["石英门","雕纹石英门","石英砖门","加高石英门","加高雕纹石英门","加高石英砖门"]
 
 decor_ids = ["awning_pure","awning_stripe","short_awning_pure","short_awning_stripe","window_plant"]
-decors_us = ["%s Awning","%s Stripe Awning","Short %s Awning","Short %s Stripe Awning","%s Flowering Window Plant"]
-decors_cn = ["%s雨篷","%s条纹雨篷","%s短篷","%s条纹短篷","开%s花的窗边植物"]
+decors_us = ["%s Awning","%s Stripe Awning","Short %s Awning","Short %s Stripe Awning","Window Plant"]
+decors_cn = ["%s雨篷","%s条纹雨篷","%s短篷","%s条纹短篷","窗边植物"]
 
 decortype_ids = ["window_attachment", "furniture", "container", "pots_and_planters", "misc"]
 decortypes_us = ["Window Attachment", "Furniture", "Container", "Pots and Planters", "Misc"]
