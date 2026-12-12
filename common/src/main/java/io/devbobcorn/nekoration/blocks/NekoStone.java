@@ -168,6 +168,36 @@ public enum NekoStone {
         };
     }
 
+    /** Vanilla stairs block for this stone type ({@code null} when vanilla provides none). */
+    @Nullable
+    public Block vanillaStairsBlock() {
+        return switch (this) {
+            case GRANITE -> Blocks.GRANITE_STAIRS;
+            case DIORITE -> Blocks.DIORITE_STAIRS;
+            case ANDESITE -> Blocks.ANDESITE_STAIRS;
+            case TUFF -> Blocks.TUFF_STAIRS;
+            case SANDSTONE -> Blocks.SANDSTONE_STAIRS;
+            case RED_SANDSTONE -> Blocks.RED_SANDSTONE_STAIRS;
+            case STONE -> Blocks.STONE_STAIRS;
+            default -> null;
+        };
+    }
+
+    /** Vanilla slab block for this stone type ({@code null} when vanilla provides none). */
+    @Nullable
+    public Block vanillaSlabBlock() {
+        return switch (this) {
+            case GRANITE -> Blocks.GRANITE_SLAB;
+            case DIORITE -> Blocks.DIORITE_SLAB;
+            case ANDESITE -> Blocks.ANDESITE_SLAB;
+            case TUFF -> Blocks.TUFF_SLAB;
+            case SANDSTONE -> Blocks.SANDSTONE_SLAB;
+            case RED_SANDSTONE -> Blocks.RED_SANDSTONE_SLAB;
+            case STONE -> Blocks.STONE_SLAB;
+            default -> null;
+        };
+    }
+
     /** Vanilla chiseled block for this stone type. */
     public Block vanillaChiseledStoneBlock() {
         return switch (this) {
@@ -224,6 +254,14 @@ public enum NekoStone {
     @Nullable
     public Block vanillaTileWallBlock() {
         return null;
+    }
+
+    /** Vanilla texture path of this stone's base block (e.g. {@code block/dripstone_block}). */
+    public String vanillaStoneTextureId() {
+        if (this == DRIPSTONE) {
+            return "block/dripstone_block";
+        }
+        return "block/" + id();
     }
 
     /** {@code block.minecraft.<id>} (e.g. {@code block.minecraft.granite}). */

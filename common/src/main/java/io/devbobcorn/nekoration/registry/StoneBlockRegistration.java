@@ -60,6 +60,7 @@ public final class StoneBlockRegistration {
             String stoneId = stone.id();
             List<Supplier<? extends Item>> blockItemsByStone = STONE_BLOCK_ITEMS_BY_STONE.computeIfAbsent(stone,
                 ignored -> new ArrayList<>());
+            registerRawStairsAndSlab(registrar, stoneId, blockItemsByStone, stone);
             registerWallBlock(registrar, stoneId + "_wall", stone.vanillaWallBlock(), blockItemsByStone, stone);
             if (stone.needsPolishedVariant()) {
                 registerStoneBlockSet(registrar, "polished_" + stoneId, blockItemsByStone, stone);
@@ -137,6 +138,23 @@ public final class StoneBlockRegistration {
         String variantId = NekoStone.singularizedSetId(id);
         registerStairBlock(registrar, variantId + "_stairs", fullBlock, blockItemsByStone, stone);
         registerSlabBlock(registrar, variantId + "_slab", blockItemsByStone, stone);
+    }
+
+    /** Registers raw stairs/slab, or uses the vanilla blocks when they exist. */
+    private static void registerRawStairsAndSlab(NekoRegistrar registrar, String stoneId,
+            List<Supplier<? extends Item>> blockItemsByStone, NekoStone stone) {
+        Block vanillaStairs = stone.vanillaStairsBlock();
+        if (vanillaStairs != null) {
+            blockItemsByStone.add(vanillaStairs::asItem);
+        } else {
+            registerStairBlock(registrar, stoneId + "_stairs", stone.vanillaStoneBlock(), blockItemsByStone, stone);
+        }
+        Block vanillaSlab = stone.vanillaSlabBlock();
+        if (vanillaSlab != null) {
+            blockItemsByStone.add(vanillaSlab::asItem);
+        } else {
+            registerSlabBlock(registrar, stoneId + "_slab", blockItemsByStone, stone);
+        }
     }
 
     /** Registers a wall block, or uses the vanilla wall when one is provided. */

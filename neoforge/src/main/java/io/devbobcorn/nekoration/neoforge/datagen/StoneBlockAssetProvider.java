@@ -43,12 +43,15 @@ public final class StoneBlockAssetProvider implements DataProvider {
         List<CompletableFuture<?>> writes = new ArrayList<>();
         for (NekoStone stone : NekoStone.values()) {
             String stoneId = stone.id();
+            String plainTextureId = stone.vanillaStoneTextureId();
             if (stone.vanillaWallBlock() == null) {
-                String plainTextureId = switch (stone) {
-                    case DRIPSTONE -> "block/dripstone_block";
-                    default -> "block/" + stoneId;
-                };
                 generateStoneWallAssets(cachedOutput, stoneId + "_wall", plainTextureId, writes);
+            }
+            if (stone.vanillaStairsBlock() == null) {
+                generateStoneStairAssets(cachedOutput, stoneId, plainTextureId, writes);
+            }
+            if (stone.vanillaSlabBlock() == null) {
+                generateStoneSlabAssets(cachedOutput, stoneId, plainTextureId, false, plainTextureId, writes);
             }
             if (stone.needsSmoothVariant()) {
                 generateStoneCubeAllAssets(cachedOutput, "smooth", true, writes, stoneId);
@@ -194,17 +197,18 @@ public final class StoneBlockAssetProvider implements DataProvider {
             List<CompletableFuture<?>> writes, String stoneId) {
         String variantId = prefixedId ? variant + "_" + stoneId : stoneId + "_" + variant;
         String textureId = stoneId + "_" + variant;
-        generateStoneStairAssets(cachedOutput, NekoStone.singularizedSetId(variantId), textureId, writes);
+        generateStoneStairAssets(cachedOutput, NekoStone.singularizedSetId(variantId),
+                modLoc("block/stone/" + textureId), writes);
     }
 
-    private void generateStoneStairAssets(CachedOutput cachedOutput, String variantId, String textureId,
+    private void generateStoneStairAssets(CachedOutput cachedOutput, String variantId, String textureLocation,
             List<CompletableFuture<?>> writes) {
         String stairId = variantId + "_stairs";
 
         Map<String, Object> stairTextures = new LinkedHashMap<>();
-        stairTextures.put("bottom", modLoc("block/stone/" + textureId));
-        stairTextures.put("top", modLoc("block/stone/" + textureId));
-        stairTextures.put("side", modLoc("block/stone/" + textureId));
+        stairTextures.put("bottom", textureLocation);
+        stairTextures.put("top", textureLocation);
+        stairTextures.put("side", textureLocation);
 
         writeJson(cachedOutput, writes, blockModelPathProvider, "stone/" + stairId,
                 Map.of("parent", "block/stairs", "textures", stairTextures));
@@ -231,19 +235,19 @@ public final class StoneBlockAssetProvider implements DataProvider {
             List<CompletableFuture<?>> writes, String stoneId) {
         String variantId = prefixedId ? variant + "_" + stoneId : stoneId + "_" + variant;
         String textureId = stoneId + "_" + variant;
-        generateStoneSlabAssets(cachedOutput, NekoStone.singularizedSetId(variantId), textureId, hasSlabTexture,
-                writes, variantId);
+        generateStoneSlabAssets(cachedOutput, NekoStone.singularizedSetId(variantId),
+                modLoc("block/stone/" + textureId), hasSlabTexture, modLoc("block/stone/" + variantId), writes);
     }
 
-    private void generateStoneSlabAssets(CachedOutput cachedOutput, String slabVariantId, String textureId,
-            boolean hasSlabTexture, List<CompletableFuture<?>> writes, String fullBlockId) {
+    private void generateStoneSlabAssets(CachedOutput cachedOutput, String slabVariantId, String textureLocation,
+            boolean hasSlabTexture, String fullBlockModel, List<CompletableFuture<?>> writes) {
         String slabId = slabVariantId + "_slab";
-        String sideTextureId = hasSlabTexture ? textureId + "_slab" : textureId;
+        String sideTextureId = hasSlabTexture ? textureLocation + "_slab" : textureLocation;
 
         Map<String, Object> slabTextures = new LinkedHashMap<>();
-        slabTextures.put("bottom", modLoc("block/stone/" + textureId));
-        slabTextures.put("top", modLoc("block/stone/" + textureId));
-        slabTextures.put("side", modLoc("block/stone/" + sideTextureId));
+        slabTextures.put("bottom", textureLocation);
+        slabTextures.put("top", textureLocation);
+        slabTextures.put("side", sideTextureId);
 
         writeJson(cachedOutput, writes, blockModelPathProvider, "stone/" + slabId,
                 Map.of("parent", "block/slab", "textures", slabTextures));
@@ -253,8 +257,8 @@ public final class StoneBlockAssetProvider implements DataProvider {
         // If the slab hasSlabTexture, generate a double slab model
         if (hasSlabTexture) {
             Map<String, Object> doubleSlabTextures = new LinkedHashMap<>();
-            doubleSlabTextures.put("end", modLoc("block/stone/" + textureId));
-            doubleSlabTextures.put("side", modLoc("block/stone/" + sideTextureId));
+            doubleSlabTextures.put("end", textureLocation);
+            doubleSlabTextures.put("side", sideTextureId);
 
             writeJson(cachedOutput, writes, blockModelPathProvider, "stone/" + slabId + "_double",
                 Map.of("parent", "block/cube_column", "textures", doubleSlabTextures));
@@ -264,7 +268,7 @@ public final class StoneBlockAssetProvider implements DataProvider {
         variants.put("type=bottom", Map.of("model", modLoc("block/stone/" + slabId)));
         variants.put("type=top", Map.of("model", modLoc("block/stone/" + slabId + "_top")));
         variants.put("type=double", Map.of("model", hasSlabTexture ?
-                modLoc("block/stone/" + slabId + "_double") : modLoc("block/stone/" + fullBlockId)));
+                modLoc("block/stone/" + slabId + "_double") : fullBlockModel));
         writeJson(cachedOutput, writes, blockstatePathProvider, slabId, Map.of("variants", variants));
         writeJson(cachedOutput, writes, itemModelPathProvider, slabId,
                 Map.of("parent", modLoc("block/stone/" + slabId)));

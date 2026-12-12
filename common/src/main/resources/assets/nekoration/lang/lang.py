@@ -188,20 +188,22 @@ for s_i in range(0, len(stone_ids)):
         obj_us['block.nekoration.' + block_id] = stone_blocks_us[ss_i].format(stone=stone_us)
         obj_cn['block.nekoration.' + block_id] = stone_blocks_cn[ss_i].format(stone=stone_cn)
 
-# Stone walls (mod only registers the ones vanilla 1.21 doesn't provide)
-def add_stone_wall_lang(wall_stone_ids, id_template, us_template, cn_template):
-    for wall_id in wall_stone_ids:
-        s_i = stone_ids.index(wall_id)
-        block_id = id_template.format(stone=wall_id)
+# Stone variants (mod only registers the ones vanilla 1.21 doesn't provide)
+def add_stone_variant_lang(variant_stone_ids, id_template, us_template, cn_template):
+    for variant_id in variant_stone_ids:
+        s_i = stone_ids.index(variant_id)
+        block_id = id_template.format(stone=variant_id)
         obj_us['block.nekoration.' + block_id] = us_template.format(stone=stones_us[s_i])
         obj_cn['block.nekoration.' + block_id] = cn_template.format(stone=stones_cn[s_i])
 
-add_stone_wall_lang(["calcite", "dripstone", "stone"], "{stone}_wall", "{stone} Wall", "{stone}墙")
-add_stone_wall_lang(["stone", "granite", "diorite", "andesite", "calcite", "dripstone", "sandstone", "red_sandstone"],
+add_stone_variant_lang(["calcite", "dripstone"], "{stone}_stairs", "{stone} Stairs", "{stone}楼梯")
+add_stone_variant_lang(["calcite", "dripstone"], "{stone}_slab", "{stone} Slab", "{stone}台阶")
+add_stone_variant_lang(["calcite", "dripstone", "stone"], "{stone}_wall", "{stone} Wall", "{stone}墙")
+add_stone_variant_lang(["stone", "granite", "diorite", "andesite", "calcite", "dripstone", "sandstone", "red_sandstone"],
     "polished_{stone}_wall", "Polished {stone} Wall", "磨制{stone}墙")
-add_stone_wall_lang(["granite", "diorite", "andesite", "calcite", "dripstone", "sandstone", "red_sandstone"],
+add_stone_variant_lang(["granite", "diorite", "andesite", "calcite", "dripstone", "sandstone", "red_sandstone"],
     "{stone}_brick_wall", "{stone} Brick Wall", "{stone}砖墙")
-add_stone_wall_lang(stone_ids, "{stone}_tile_wall", "{stone} Tile Wall", "{stone}瓦墙")
+add_stone_variant_lang(stone_ids, "{stone}_tile_wall", "{stone} Tile Wall", "{stone}瓦墙")
 
 # Vanilla smooth stone has block + slab only; mod adds stairs
 obj_us['block.nekoration.smooth_stone_stairs'] = 'Smooth Stone Stairs'

@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "nekoration:block/stone/dripstone_slab"
+    },
+    "type=double": {
+      "model": "block/dripstone_block"
+    },
+    "type=top": {
+      "model": "nekoration:block/stone/dripstone_slab_top"
+    }
+  }
+}

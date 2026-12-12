@@ -350,6 +350,16 @@ public final class NekoRecipeProvider extends RecipeProvider {
         for (NekoStone stone : NekoStone.values()) {
             String stoneId = stone.id();
             Item baseStone = stone.vanillaStoneBlock().asItem();
+            if (stone.vanillaStairsBlock() == null) {
+                String stairsId = stoneId + "_stairs";
+                stairsRecipe(output, baseStone, stairsId);
+                stonecutting(output, baseStone, stairsId);
+            }
+            if (stone.vanillaSlabBlock() == null) {
+                String slabId = stoneId + "_slab";
+                slabRecipe(output, baseStone, slabId);
+                stonecutting(output, baseStone, slabId);
+            }
             if (stone.vanillaWallBlock() == null) {
                 String wallId = stoneId + "_wall";
                 wallRecipe(output, baseStone, wallId);
